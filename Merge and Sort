@@ -1,0 +1,16 @@
+import java.util.*;
+class Solution {
+    public ArrayList<Integer> mergeNsort(int[] arr1, int[] arr2) {
+        
+        HashSet<Integer>Set=new HashSet<>();
+        for(int num:arr1){
+            Set.add(num);
+        }
+        for(int num:arr2){
+            Set.add(num);
+        }
+        ArrayList<Integer>list=new ArrayList<>(Set);
+        Collections.sort(list);
+        return list;
+    }
+}
