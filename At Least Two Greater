@@ -1,0 +1,29 @@
+// User function Template for Java
+
+class Solution {
+    public long[] findElements(long arr[]) {
+        // Your code goes here
+       
+        long large=Long.MIN_VALUE;
+        long secondlarge=Long.MIN_VALUE;
+        for(long num:arr){
+            if(num>large){
+               
+                secondlarge=large;
+                   large=num;
+            }
+            else if(num>secondlarge&&num<large){
+                secondlarge=num;
+            }
+        }
+             long  newarr[]=new long[arr.length-2];
+             int i=0;
+             for(long num:arr){
+            if(num!=large && num!=secondlarge){
+                newarr[i++]=num;
+        }
+             }
+             Arrays.sort(newarr);
+        return newarr;
+    }
+}
