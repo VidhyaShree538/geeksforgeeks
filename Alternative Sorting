@@ -1,0 +1,22 @@
+import java.util.Arrays;
+class Solution {
+    public static ArrayList<Integer> alternateSort(int[] arr) {
+
+        // Your code goes here
+        Arrays.sort(arr);
+        ArrayList<Integer>res=new ArrayList<>();
+        int left=0, right=arr.length-1;
+        while(left<=right){
+            if(left!=right){
+                res.add(arr[right]);
+                res.add(arr[left]);
+            }
+           else{
+               res.add(arr[left]);
+           }
+           left++;
+           right--;
+        }
+        return res;
+    }
+}
